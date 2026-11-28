@@ -12,14 +12,14 @@
 ### A. npm から（最短・clone 不要）
 
 ```bash
-npx hermes-pilot@0.2.4 init      # データ・トークン・同梱スキル・ペアリング QR（冪等）
-npx hermes-pilot@0.2.4 start     # ブリッジ起動（http://127.0.0.1:4097）
+npx hermes-pilot@0.3.0 init      # データ・トークン・同梱スキル・ペアリング QR（冪等）
+npx hermes-pilot@0.3.0 start     # ブリッジ起動（http://127.0.0.1:4097）
 ```
 
 ログインをまたいで常駐させるなら、一度だけ入れて `service` を使います。
 
 ```bash
-npm i -g hermes-pilot@0.2.4
+npm i -g hermes-pilot@0.3.0
 hermes-pilot service install     # macOS は launchd、Linux は systemd --user
 ```
 
@@ -32,7 +32,7 @@ npm ci
 node bin/hermes-pilot.mjs init
 ```
 
-GitHub から直接入れる場合、`--ref` は **40 桁の commit SHA** を渡してください（`--ref v0.2.4` のようなタグ指定は拒否されます）。
+GitHub から直接入れる場合、`--ref` は **40 桁の commit SHA** を渡してください（`--ref v0.3.0` のようなタグ指定は拒否されます）。
 
 ### C. このリポジトリを clone して
 
@@ -49,8 +49,8 @@ node bin/hermes-pilot.mjs init
 
 1. `~/.hermes/plugin-data/hermes-pilot/`（と `review/{sheets,shots,library}`）を作成
 2. **256-bit hex のアプリトークン**を `token` に `0600` で生成（既にあれば作り直さない）
-3. 旧 `~/Projects/akapen` / `~/.hermes/plugin-data/akapen` / `~/.hermes/mobile-pwa` があれば移行（コピーのみ・`mtime` 保持）
-4. 同梱スキル `quick-review` / `annotation` / `spec-architect` を `~/.hermes/skills/` へ配置
+3. 旧バージョンのデータディレクトリが残っている場合のみ、設定を非破壊で移行（コピーのみ・更新時刻保持）
+4. 同梱スキル `quick-review` / `annotation` / `spec-architect` を `~/.hermes/skills/` と Pilot プロファイルの `profiles/<pilot>/skills/` へ配置
 5. 到達可能なアドレス（Tailscale の MagicDNS 名、無ければ LAN IP）を検出して、**ペアリング URL とターミナル QR** を表示
 
 ### 常駐化と起動確認
@@ -67,7 +67,7 @@ node bin/hermes-pilot.mjs service restart
 
 | 📱 スマホ縦（`390×844`） | 🖥️ タブレット横 2 ペイン（`1180×820`） |
 | :---: | :---: |
-| ![MN01 ログインとペアリング（スマホ 390）](assets/ja/MN01_login-pairing_390.png) | ![MN01 ログインとペアリング（タブレット 1180）](assets/ja/MN01_login-pairing_1180.png) |
+| ![MN01 ログインとペアリング（スマホ 390）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN01_login-pairing_390.png) | ![MN01 ログインとペアリング（タブレット 1180）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN01_login-pairing_1180.png) |
 
 - **ターミナルから**: `node bin/hermes-pilot.mjs qr` が候補と QR を表示します。Tailscale `serve` が 443 以外で HTTPS を出している場合は `--tls-port 8444` を付けます。
 - **アプリから**: Settings → **端末を追加** → **ペアリング QR を表示**（`GET /api/auth/pairing`）。2 台目のスマホ／タブレットで読み取ります。
@@ -89,7 +89,7 @@ QR に載るのは **ワンタイムのペアリングコード**（既定 8 文
 
 | 📱 スマホ縦（`390×844`） | 🖥️ タブレット横 2 ペイン（`1180×820`） |
 | :---: | :---: |
-| ![MN02 Settings 全体（スマホ 390）](assets/ja/MN02_settings-overview_390.png) | ![MN02 Settings 全体（タブレット 1180）](assets/ja/MN02_settings-overview_1180.png) |
+| ![MN02 Settings 全体（スマホ 390）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN02_settings-overview_390.png) | ![MN02 Settings 全体（タブレット 1180）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN02_settings-overview_1180.png) |
 
 Settings は「外観・操作 → ペアリング → スニペット → パイプライン＆Architect → リポジトリ → 監査＆ログ → システム状態・診断」の順に並びます。
 
@@ -114,7 +114,7 @@ Settings は「外観・操作 → ペアリング → スニペット → パ�
 
 SPEC のバッチに `- **Recommended Role**: role:planner` と書けば、ブリッジがそれを抽出して起票タスクの実行契約にロール指針を注入します。書かない SPEC は従来どおりに動きます。
 
-**SOUL.md とスキルを今すぐ最適化** を押すと、マーカーブロックが `~/.hermes/SOUL.md` と Pilot 用プロファイル `~/.hermes/profiles/mobile/SOUL.md` へ冪等に書き込まれます（実行前に `.bak-<stamp>` を退避。他のプロファイルはマーカーが既にある SOUL だけを同期し、Pilot 未使用のプロファイルには触りません）。状態 API はファイルの中身ではなく、プロファイルごとの適用状況だけを返します。
+**SOUL.md とスキルを今すぐ最適化** を押すと、マーカーブロックが Pilot 用プロファイル `~/.hermes/profiles/<pilot>/SOUL.md`（既定 `mobile`）へ冪等に書き込まれます（実行前に `.bak-<stamp>` を退避。ルートの `~/.hermes/SOUL.md` と他のプロファイルはマーカーが既にある SOUL だけを同期し、`pilotProfile = default` の場合のみルートへ追記します。また同梱 3 スキルも `~/.hermes/skills/` と `profiles/<pilot>/skills/` の両方に配置されます）。状態 API はファイルの中身ではなく、プロファイルごとの適用状況だけを返します。
 
 委譲はネイティブ（Hermes 自身の委譲機構）だけで、外部 AI CLI の子プロセスは起動しません。しかも **止まりません**: 委譲先がエラー・レート制限・タイムアウト・未設定のいずれでも、親はプロファイルが宣言したフォールバック順で自分のモデルのまま続行し、バッチは最後まで完走します。
 
@@ -122,7 +122,7 @@ SPEC のバッチに `- **Recommended Role**: role:planner` と書けば、ブ�
 
 | 📱 スマホ縦（`390×844`） | 🖥️ タブレット横 2 ペイン（`1180×820`） |
 | :---: | :---: |
-| ![MN14 PWA 診断（スマホ 390）](assets/ja/MN14_pwa-diagnostics_390.png) | ![MN14 PWA 診断（タブレット 1180）](assets/ja/MN14_pwa-diagnostics_1180.png) |
+| ![MN14 PWA 診断（スマホ 390）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN14_pwa-diagnostics_390.png) | ![MN14 PWA 診断（タブレット 1180）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN14_pwa-diagnostics_1180.png) |
 
 Settings → **PWA 診断を実行** を押すと、その場で manifest とアイコンと Service Worker を検査します。読み取り専用の検査なので、何度押しても状態は変わりません。
 
@@ -132,7 +132,7 @@ Settings → **PWA 診断を実行** を押すと、その場で manifest とア
 | manifest 取得 / manifest の JSON | `/manifest.webmanifest` が認証なしで 200 を返し、JSON として読める | 公開パスを絞りすぎていないか（`/manifest.webmanifest` は認証不要が正） |
 | start_url が scope 内 | `start_url` が `scope` の内側 | リバースプロキシのパス接頭辞と `scope` を揃える |
 | id が同一オリジン | `id`（未指定なら `start_url`）が同じオリジン | 別ホスト名で開いていないか（MagicDNS 名と LAN IP の混在） |
-| 192px 以上の any アイコン / 512px 以上の any アイコン | それぞれ 1 枚以上 | 無いと **インストール不可**。`apps/web/public/icon-192-v6.png` / `icon-512-v6.png` が配られているか確認（生成は `node scripts/make-icons.mjs`） |
+| 192px 以上の any アイコン / 512px 以上の any アイコン | それぞれ 1 枚以上 | 無いと **インストール不可**。アイコンファイル（`icon-192-v6.png` / `icon-512-v6.png`）が配信されているか確認 |
 | maskable アイコン | `purpose: maskable` が 1 枚以上 | 無いとホーム画面で白い枠が出る |
 | Service Worker 制御 | 今のページが SW の制御下にあり、`scope` をカバーしている | 一度ハードリロード。`/sw.js` が配信されているか確認 |
 | 今の表示モード | `standalone` | ブラウザ表示のままなら、インストール後にホーム画面から起動する |
@@ -145,7 +145,7 @@ Settings → **PWA 診断を実行** を押すと、その場で manifest とア
 
 | 📱 スマホ縦（`390×844`） | 🖥️ タブレット横 2 ペイン（`1180×820`） |
 | :---: | :---: |
-| ![MN15 Hermes Dashboard の Pilot タブ（スマホ 390）](assets/ja/MN15_hermes-dashboard-tab_390.png) | ![MN15 Hermes Dashboard の Pilot タブ（タブレット 1180）](assets/ja/MN15_hermes-dashboard-tab_1180.png) |
+| ![MN15 Hermes Dashboard の Pilot タブ（スマホ 390）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN15_hermes-dashboard-tab_390.png) | ![MN15 Hermes Dashboard の Pilot タブ（タブレット 1180）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN15_hermes-dashboard-tab_1180.png) |
 
 標準ダッシュボードの **Hermes Pilot** タブは、PWA と **同じファイル** を操作します。片方で変えたものがもう片方にそのまま出ます（同期先は 1 か所だけ）。
 
@@ -175,4 +175,7 @@ node bin/hermes-pilot.mjs init --force      # 更新後にダッシュボード�
 
 ---
 
-次は [Manual: A2B タスクとレビュー](Manual-A2B-Tasks-and-Review) へ。1 行の種からバッチを起票し、赤入れで検収する流れを扱います。
+次は目的のスタイルに合わせて進めます：
+
+- 手軽にスワイプ主体で進めたい場合 → [ショーケース②: オートパイロット編](Showcase-Autopilot-Mode)
+- カンバン・仕様書・詳細 diff までじっくり操作したい場合 → [Manual: A2B タスクとレビュー](Manual-A2B-Tasks-and-Review)

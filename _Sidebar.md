@@ -1,7 +1,11 @@
-**Hermes Pilot v0.2.4 — 日本語マニュアル**
+**Hermes Pilot v0.3.0 — 日本語ガイド**
 
-- [🏠 ホーム（全体像と A2B パイプライン）](Home)
-- [🚀 ショーケース: アイデア → プロダクト](Showcase-From-Idea-to-Product)
+- [🏠 ホーム（全体像と 2 モード案内）](Home)
+
+**ショーケース編**
+
+- [🎛 ショーケース①: コックピット編](Showcase-From-Idea-to-Product)
+- [✨ ショーケース②: オートパイロット編](Showcase-Autopilot-Mode)
 
 **マニュアル編（3 部作）**
 
@@ -13,4 +17,3 @@
 
 - [▶ インタラクティブデモ](https://hajimemanila.github.io/hermes-pilot/)
 - [README（日本語）](https://github.com/hajimemanila/hermes-pilot/blob/main/README.ja.md)
-- [撮影台本＆ドッグフーディング検査票](https://github.com/hajimemanila/hermes-pilot/blob/main/docs/WIKI-SHOTLIST.md)

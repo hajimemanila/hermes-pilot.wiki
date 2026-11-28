@@ -1,6 +1,6 @@
 # マニュアル — Chat・Memos・Terminal・外観編
 
-[← Home](Home) ｜ [導入・設定編](Manual-Installation-and-Setup) ｜ [Showcase 編](Showcase-From-Idea-to-Product) ｜ [← Tasks & Review 編](Manual-A2B-Tasks-and-Review)
+[← Home](Home) ｜ [導入・設定編](Manual-Installation-and-Setup) ｜ [ショーケース①](Showcase-From-Idea-to-Product) ｜ [ショーケース②: オートパイロット](Showcase-Autopilot-Mode) ｜ [← Tasks & Review 編](Manual-A2B-Tasks-and-Review)
 
 タスクを流すのが Tasks / Review なら、こちらは**日常づかいの 4 タブ**です。
 エージェントと相談する `チャット`、思いつきを溜めて種に変える `メモ`、
@@ -15,10 +15,7 @@
 - Memos の表示モード切替（1 列 / 2 列 / リスト）と完了レポート受信箱
 - メモから `🧠 ブレスト` / `📝 仕様策定` への 1 タップ引き継ぎ
 - Terminal の実 PTY・OS 連動の定型コマンド・IME 中でも効く Enter
-- Theme（ダーク / ライト / 端末に合わせる）× Vibe（ドーパミン / セロトニン）
-
-> 同じ絵を自分で再現する手順は [`docs/wiki/recipes/README.md`](https://github.com/hajimemanila/hermes-pilot/blob/main/docs/wiki/recipes/README.md) に、
-> カット一覧は [`docs/WIKI-SHOTLIST.md`](https://github.com/hajimemanila/hermes-pilot/blob/main/docs/WIKI-SHOTLIST.md) にあります。
+- Theme（ダーク / ライト / 端末に合わせる）× Vibe（ドーパミン / セロトニン・v0.3.0 の円形切替＆スワイプ演出）
 
 ---
 
@@ -26,7 +23,7 @@
 
 | 📱 スマホ縦 `390×844` | 🖥️ タブレット横 2 ペイン `1180×820` |
 | :--- | :--- |
-| ![Chat タブの全体（スマホ）](assets/ja/MN07_chat-overview_390.png) | ![Chat タブの全体（タブレット）](assets/ja/MN07_chat-overview_1180.png) |
+| ![Chat タブの全体（スマホ）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN07_chat-overview_390.png) | ![Chat タブの全体（タブレット）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN07_chat-overview_1180.png) |
 
 ### 1-1. ヘッダのチップは「この会話の前提」
 
@@ -62,7 +59,7 @@
 
 | 📱 スマホ縦 `390×844` | 🖥️ タブレット横 2 ペイン `1180×820` |
 | :--- | :--- |
-| ![バブル操作メニュー（スマホ）](assets/ja/MN08_chat-bubble-menu_390.png) | ![バブル操作メニュー（タブレット）](assets/ja/MN08_chat-bubble-menu_1180.png) |
+| ![バブル操作メニュー（スマホ）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN08_chat-bubble-menu_390.png) | ![バブル操作メニュー（タブレット）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN08_chat-bubble-menu_1180.png) |
 
 バブルの `…` を押すと、下から `メッセージ操作` シートが出ます。**ボトムシートなので
 画面外にはみ出しません**（スマホ幅でも全項目が指の届く位置に並びます）。
@@ -89,7 +86,7 @@
 
 | 📱 スマホ縦 `390×844` | 🖥️ タブレット横 2 ペイン `1180×820` |
 | :--- | :--- |
-| ![会話一覧ドロワー（スマホ）](assets/ja/MN09_chat-session-drawer_390.png) | ![会話一覧ドロワー（タブレット）](assets/ja/MN09_chat-session-drawer_1180.png) |
+| ![会話一覧ドロワー（スマホ）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN09_chat-session-drawer_390.png) | ![会話一覧ドロワー（タブレット）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN09_chat-session-drawer_1180.png) |
 
 スマホ幅ではヘッダ左の一覧アイコンから `会話` ドロワーが開き、タブレット幅では
 同じ一覧が左ペインに常設されます。
@@ -120,7 +117,7 @@
 
 | 📱 スマホ縦 `390×844` | 🖥️ タブレット横 2 ペイン `1180×820` |
 | :--- | :--- |
-| ![メモの一覧（スマホ 1 列）](assets/ja/MN10_memos-grid_390.png) | ![メモの一覧（タブレット 2 列）](assets/ja/MN10_memos-grid_1180.png) |
+| ![メモの一覧（スマホ 1 列）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN10_memos-grid_390.png) | ![メモの一覧（タブレット 2 列）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN10_memos-grid_1180.png) |
 
 ### 4-1. 画面の構成
 
@@ -160,7 +157,7 @@
 
 | 📱 スマホ縦 `390×844` | 🖥️ タブレット横 2 ペイン `1180×820` |
 | :--- | :--- |
-| ![メモからブレストへ引き継ぎ（スマホ）](assets/ja/MN11_memo-handoff_390.png) | ![メモからブレストへ引き継ぎ（タブレット）](assets/ja/MN11_memo-handoff_1180.png) |
+| ![メモからブレストへ引き継ぎ（スマホ）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN11_memo-handoff_390.png) | ![メモからブレストへ引き継ぎ（タブレット）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN11_memo-handoff_1180.png) |
 
 カードの `🧠 ブレスト` を押すと、本文が引き継がれた `ブレスト` シートが開きます。
 上部の説明は `1行の思いつきから観点を広げ、チェックリスト化してメモタブへ格納します。`。
@@ -177,7 +174,7 @@
 つまりメモは「読み返すノート」ではなく、**そのまま次のタスクの入力**になります。
 
 > コツ: チェックリストだけのメモは本文が空なので、引き継ぐ文面がありません。
-> ブレストに渡したいメモには、必ず 1 行でも本文を書いておいてください（実測で確認済み）。
+> ブレストに渡したいメモには、必ず 1 行でも本文を書いておいてください。
 
 ---
 
@@ -185,14 +182,14 @@
 
 | 📱 スマホ縦 `390×844` | 🖥️ タブレット横 2 ペイン `1180×820` |
 | :--- | :--- |
-| ![Terminal タブ（スマホ）](assets/ja/MN12_terminal-pty_390.png) | ![Terminal タブ（タブレット）](assets/ja/MN12_terminal-pty_1180.png) |
+| ![Terminal タブ（スマホ）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN12_terminal-pty_390.png) | ![Terminal タブ（タブレット）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN12_terminal-pty_1180.png) |
 
 ### 6-1. 見えているもの
 
 - 見出し `ターミナル` と接続状態のピル（`接続中` / `接続済` / `切断` / `再接続中` / `エラー`）。
 - 右に `定型` — 定型コマンドの一覧を開くボタン。
 - その下が **本物の端末**です。`── 接続しました ──` のあとに
-  `hajimenakagawa@HajimenoMac-mini ~ %` のようなログインシェルのプロンプトが出ます。
+  `user@host ~ %` のようなログインシェルのプロンプトが出ます。
   モックではなく PTY（疑似端末）にそのまま繋がっており、`ls` も `git status` も対話コマンドも動きます。
 
 ### 6-2. 定型コマンド（OS 連動）
@@ -203,7 +200,7 @@
 - **タップ** → 入力欄に挿入（Enter は送らない）。引数を足してから送れる。
 - **長押し**（または右の `実行`）→ Enter まで送って実行する。
 
-`再起動系はターミナル（ai.hermes.hermes-mobile）と別プロセスなので、この画面は切れません` —
+`Hermes Gateway の再起動は別プロセスなのでこの画面は切れません（Hermes Pilot 自体の再起動時のみ一時再接続します）` —
 つまり Gateway を再起動しても、この端末画面自体は生き残ります。詰まったときの最後の手段として
 ここから直せます。既定の定型に**削除・kill のような破壊的コマンドは載っていません**
 （再起動・復旧系は `定型` のシート側に分けてあり、常駐バーには安全な読み取り専用だけが並びます）。
@@ -219,7 +216,7 @@
 
 | 📱 スマホ縦 `390×844` | 🖥️ タブレット横 2 ペイン `1180×820` |
 | :--- | :--- |
-| ![外観・操作の設定（スマホ・ライト×セロトニン）](assets/ja/MN13_theme-vibe-compare_390.png) | ![外観・操作の設定（タブレット・ライト×セロトニン）](assets/ja/MN13_theme-vibe-compare_1180.png) |
+| ![外観・操作の設定（スマホ・ライト×セロトニン）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN13_theme-vibe-compare_390.png) | ![外観・操作の設定（タブレット・ライト×セロトニン）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN13_theme-vibe-compare_1180.png) |
 
 `設定 → 外観・操作` に、見た目の決定が 1 か所にまとまっています。
 掲載カットは **ライト × セロトニン**の組み合わせです。
@@ -233,7 +230,7 @@
 
 | Vibe | 何が変わるか |
 | :--- | :--- |
-| `⚡ ドーパミン` | 承認・一括起票のたびにパーティクル・コンボ・効果音が出る。進んでいる実感が欲しいとき |
+| `⚡ ドーパミン` | 承認・一括起票・スワイプ決定のたびにパーティクル・コンボ・効果音が出る。また `v0.3.0` では、Vibe / Dark・Light 切替や **Autopilot ⇄ Cockpit 切替時の円形トランジション**、稼働中カード上の **光スキャン**、スワイプ確定直前の **デテント振動＋火花** にも対応。進んでいる実感が欲しいときにおすすめ |
 | `🧘 セロトニン` | 落ち着いた外観のまま。**タップの基本バイブは残る**ので、操作の手応えは失わない |
 
 ### 7-2. 独立して残る 3 つのスイッチ
@@ -246,7 +243,7 @@
 
 **Theme と Vibe は直交**しています。`ダーク × ドーパミン` でも `ライト × セロトニン` でも、
 レイアウト・文字サイズ・操作はまったく同じで、色・動き・音だけが入れ替わります。
-切り替えたときに見るべきは 1 点だけ — **バッジや枠線に黒い縁が漏れていないか**（P7 の既知観点）。
+テーマやモードを切り替えた直後も、各カードの枠線やコントラストが崩れず自然に揃います。
 
 ---
 
@@ -276,21 +273,10 @@
 
 ---
 
-## 10. できたことの確認（チェックリスト）
-
-- [ ] チャットで 1 往復し、`🔧 ツール n 件を実行` を開いて中身を読んだ
-- [ ] バブルの `…` から `💡 メモタブに追加` を実行し、メモタブに出たことを確認した
-- [ ] 会話ドロワーで `継続可` と `閲覧専用` の違いを目で見分けられた
-- [ ] メモを 1 行追加し、`🧠 ブレスト` → `✨ チェックリストに展開` → メモへ格納まで通した
-- [ ] ターミナルで `pwd` を打って実行し、`定型` チップを長押し実行した
-- [ ] `ダーク ⇄ ライト` を切り替え、バッジ・枠線に黒縁の漏れが無いことを確認した
-- [ ] `ドーパミン` と `セロトニン` を切り替え、`タップ時の振動` が独立して残ることを確認した
-
----
-
-## 11. 次に読む
+## 10. 次に読む
 
 - [Tasks & Review 編](Manual-A2B-Tasks-and-Review) — 起票・判断待ち・赤入れ・検収
-- [Showcase 編](Showcase-From-Idea-to-Product) — メモから 1 本のプロダクトができるまで
+- [ショーケース①: コックピット編](Showcase-From-Idea-to-Product) — メモから 1 本のプロダクトができるまで
+- [ショーケース②: オートパイロット編](Showcase-Autopilot-Mode) — スワイプと軌道レーダー主体のフロー
 - [導入・設定編](Manual-Installation-and-Setup) — ペアリング、抽象ロール、PWA 診断
 - [Home に戻る](Home)

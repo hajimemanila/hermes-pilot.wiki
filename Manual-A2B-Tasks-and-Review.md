@@ -1,6 +1,6 @@
 # マニュアル — Tasks & Review 編
 
-[← Home](Home) ｜ [導入・設定編](Manual-Installation-and-Setup) ｜ [Showcase 編](Showcase-From-Idea-to-Product) ｜ [Chat・Memos・Terminal・外観編 →](Manual-Chat-Memos-and-Terminal)
+[← Home](Home) ｜ [導入・設定編](Manual-Installation-and-Setup) ｜ [ショーケース①](Showcase-From-Idea-to-Product) ｜ [ショーケース②: オートパイロット](Showcase-Autopilot-Mode) ｜ [Chat・Memos・Terminal・外観編 →](Manual-Chat-Memos-and-Terminal)
 
 このページは、**起票したタスクが「流れる」ところ**を扱います。作業を投げる（Tasks タブ）、
 ワーカーの手を止めて人の判断を受ける（Review タブ）、届いたスクショに赤を入れて返す
@@ -15,15 +15,14 @@
 - 全タスク緊急停止（ESTOP）
 - Review インボックスの Waiting / Done・相対時刻フィード・1 タップ一括承認
 - Annotation 赤入れエディタの描画ツールとスタンプ帯
-
-> 画面の撮り方（同じ絵を自分で再現する手順）は [`docs/wiki/recipes/README.md`](https://github.com/hajimemanila/hermes-pilot/blob/main/docs/wiki/recipes/README.md)
-> と [`docs/WIKI-SHOTLIST.md`](https://github.com/hajimemanila/hermes-pilot/blob/main/docs/WIKI-SHOTLIST.md) にまとまっています。
+- **v0.3.0 追加**: 上部トグルでの **Autopilot ⇄ Cockpit** 切り替え、スワイプ回答への直行バー（`✨ スワイプでさくっと回答`）、稼働中ジョブカードのドーパミン光スキャン演出
 
 ---
 
-## 0. 先に覚える 3 つの共通構造
+## 0. 先に覚える 4 つの共通構造
 
-1. **下部ナビは 6 タブ固定** — `タスク` / `レビュー` / `チャット` / `メモ` / `ターミナル` / `設定`。
+1. **上部トグルで 2 モードをいつでも切り替え（v0.3.0）** — 最上段の **`✨ オートパイロット ⇄ 🎛 コックピット`** で片手向けのスワイプ／レーダー画面と 6 タブ管理画面を行き来できます。別モードで実行中のワーカーがあるときはトグル側に青い稼働ドット（`.ap-lens-live-dot`）が点灯し、判断待ちがあれば件数バッジが付きます。
+2. **下部ナビは 6 タブ固定** — `タスク` / `レビュー` / `チャット` / `メモ` / `ターミナル` / `設定`。
    `レビュー` のタブには**判断待ちの件数バッジ**（オレンジの丸数字）が出ます。
    このバッジが 0 でない限り、あなたの判断を待ってワーカーが止まっています。
 2. **画面上部に常設チップが並ぶ** — `GW`（Gateway の生死）、
@@ -40,16 +39,16 @@
 
 | 📱 スマホ縦 `390×844` | 🖥️ タブレット横 2 ペイン `1180×820` |
 | :--- | :--- |
-| ![Tasks タブの全体（スマホ）](assets/ja/MN03_tasks-overview_390.png) | ![Tasks タブの全体（タブレット）](assets/ja/MN03_tasks-overview_1180.png) |
+| ![Tasks タブの全体（スマホ）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN03_tasks-overview_390.png) | ![Tasks タブの全体（タブレット）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN03_tasks-overview_1180.png) |
 
 タブレット幅の絵が「Tasks タブのすべて」です。上から順に、**この順番で読む**ように作られています。
 
-### 1-1. 仕様ランチャー（いちばん上）
+### 1-1. 仕様ランチャーと稼働カード（いちばん上）
 
-`⚡ バッチを自走実行中… n/4 完了` の帯と、`SPEC: v0.2.4 …` の 1 行要約、そして
+`⚡ バッチを自走実行中… n/4 完了` の帯と、SPEC の 1 行要約、そして
 `進捗詳細` / `バッチ一覧` の 2 ボタン。ここは **`docs/SPEC-*.md` を起票したあとの「あと何バッチ残っているか」**
 を常に見せる場所です。全バッチが終わると `全バッチ完了` に変わり、`バッチ履歴` から
-どのバッチがいつ完了したかを後から辿れます。
+どのバッチがいつ完了したかを後から辿れます。また判断待ちが 1 件以上あるときは、タスク一覧の上に **`✨ スワイプでさくっと回答 (n) →`** 導線が表示され、1 タップでオートパイロットのスワイプデッキへ移れます（Vibe がドーパミン時は稼働中カード上を光が横切るスキャン演出が入ります）。
 
 ### 1-2. 3 つのアクションバー
 
@@ -101,7 +100,7 @@
 
 ### 1-6. リファクタリングシート（整合性の検証・改善 全 6 項目）
 
-`🛠 リファクタリング` を押すと、対象リポジトリの **ライブ診断**（読み取り専用）を取得した上で、どの言語・リポジトリでも使える **6 つの検証・改善メニュー** から選んで起票できます（実装: `apps/web/src/lib/coherenceSweep.js` / `TaskToolSheets.jsx`）。
+`🛠 リファクタリング` を押すと、対象リポジトリの **ライブ診断**（読み取り専用）を取得した上で、どの言語・リポジトリでも使える **6 つの検証・改善メニュー** から選んで起票できます。
 
 #### ライブ診断帯と「内訳と推奨対応」
 
@@ -148,7 +147,7 @@
 
 | 📱 スマホ縦 `390×844` | 🖥️ タブレット横 2 ペイン `1180×820` |
 | :--- | :--- |
-| ![タスク詳細と Diff（スマホ）](assets/ja/MN04_task-detail-diff_390.png) | ![タスク詳細と Diff（タブレット）](assets/ja/MN04_task-detail-diff_1180.png) |
+| ![タスク詳細と Diff（スマホ）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN04_task-detail-diff_390.png) | ![タスク詳細と Diff（タブレット）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN04_task-detail-diff_1180.png) |
 
 一覧の行を押すと、**「このタスクが何をしたか」だけ**が並ぶ詳細が開きます。
 スマホ幅では一覧の上にシートとして重なり、タブレット幅では右ペインに居座ります。
@@ -213,7 +212,7 @@ PWA の入力欄より Discord のほうが楽なので、この導線が用意�
 
 | 📱 スマホ縦 `390×844` | 🖥️ タブレット横 2 ペイン `1180×820` |
 | :--- | :--- |
-| ![Review インボックス（スマホ）](assets/ja/MN05_review-inbox_390.png) | ![Review インボックス（タブレット）](assets/ja/MN05_review-inbox_1180.png) |
+| ![Review インボックス（スマホ）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN05_review-inbox_390.png) | ![Review インボックス（タブレット）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN05_review-inbox_1180.png) |
 
 Review タブは **「あなたの判断待ち」だけを並べる受信箱**です。ワーカーは判断が必要になると
 `needs_input` で止まり、ここにシート（または赤入れ待ちのスクショ）として現れます。
@@ -263,7 +262,7 @@ Tasks タブの該当タスクが動き出します** — これが「止まっ�
 
 | 📱 スマホ縦 `390×844` | 🖥️ タブレット横 2 ペイン `1180×820` |
 | :--- | :--- |
-| ![Annotation 赤入れエディタ（スマホ）](assets/ja/MN06_annotation-toolbar_390.png) | ![Annotation 赤入れエディタ（タブレット）](assets/ja/MN06_annotation-toolbar_1180.png) |
+| ![Annotation 赤入れエディタ（スマホ）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN06_annotation-toolbar_390.png) | ![Annotation 赤入れエディタ（タブレット）](https://raw.githubusercontent.com/hajimemanila/hermes-pilot/main/docs/wiki/assets/ja/MN06_annotation-toolbar_1180.png) |
 
 言葉で説明するのが難しい修正は、**スクショに描いて返す**のが一番速い経路です。
 `＋ 注釈` から下地（端末の画像 / ライブラリ）を選ぶと、このエディタが開きます。
@@ -311,20 +310,10 @@ Tasks タブの該当タスクが動き出します** — これが「止まっ�
 
 ---
 
-## 7. できたことの確認（チェックリスト）
-
-- [ ] `レビュー` タブのバッジが 0 のとき、Tasks タブの状態ドットがどれも「実行中」か「完了」になっている
-- [ ] タスク詳細で `変更ファイル` が `0` のタスクを見つけたら、イベント履歴に `blocked` が無いか確認した
-- [ ] `緊急操作` シートを開いて、**押さずに** `×` で閉じられた（長押し設計を理解した）
-- [ ] Review のカードで `⚡ 推奨案で一括承認` を 1 度押し、`🎉 All Clear` を見た
-- [ ] Annotation エディタで矩形と矢印を描き、`ひとこと` を添えて送信した
-- [ ] 完了済みシートで `↩ 反映が不十分なとき` の存在を確認した（押す必要はない）
-
----
-
-## 8. 次に読む
+## 7. 次に読む
 
 - [Chat・Memos・Terminal・外観編 →](Manual-Chat-Memos-and-Terminal) — 相談・メモ・実端末・見た目の設定
-- [Showcase 編](Showcase-From-Idea-to-Product) — この 4 画面が 1 本のストーリーとして繋がる実例
+- [ショーケース①: コックピット編](Showcase-From-Idea-to-Product) — この 4 画面が 1 本のストーリーとして繋がる実例
+- [ショーケース②: オートパイロット編](Showcase-Autopilot-Mode) — 同じ一連の流れをスワイプと軌道レーダーだけで進める実例
 - [導入・設定編](Manual-Installation-and-Setup) — ペアリング、抽象ロール、PWA 診断
 - [Home に戻る](Home)
